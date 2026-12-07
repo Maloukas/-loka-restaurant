@@ -1,0 +1,369 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LOKA | Restaurant</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      color: #49372b;
+      background: #ffffff;
+      line-height: 1.6;
+    }
+
+    header {
+      background: white;
+      padding: 18px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    }
+
+    .logo {
+      font-size: 30px;
+      font-weight: bold;
+      color: #76543d;
+      letter-spacing: 3px;
+    }
+
+    nav a {
+      color: #49372b;
+      text-decoration: none;
+      margin-left: 20px;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: #b18460;
+    }
+
+    .hero {
+      background: #f2e7dc;
+      text-align: center;
+      padding: 65px 20px;
+    }
+
+    .hero h1 {
+      font-size: 42px;
+      margin-bottom: 12px;
+      color: #76543d;
+    }
+
+    .hero p {
+      margin-bottom: 25px;
+      font-size: 18px;
+    }
+
+    .hero img {
+      width: 100%;
+      max-width: 850px;
+      height: 350px;
+      object-fit: cover;
+      border-radius: 15px;
+      margin-top: 25px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #76543d;
+      color: white;
+      padding: 13px 25px;
+      border: none;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: #5c402e;
+    }
+
+    .menu {
+      padding: 60px 7%;
+      text-align: center;
+    }
+
+    .menu h2,
+    .contact h2 {
+      font-size: 32px;
+      color: #76543d;
+      margin-bottom: 12px;
+    }
+
+    .menu-intro {
+      margin-bottom: 30px;
+    }
+
+    .plats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+      max-width: 950px;
+      margin: auto;
+    }
+
+    .plat {
+      background: #f8f3ee;
+      padding: 18px;
+      border-radius: 12px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+      transition: transform 0.3s ease,
+                  box-shadow 0.3s ease;
+    }
+
+    .plat:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .plat-image {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    .plat h3 {
+      margin-bottom: 8px;
+    }
+
+    .prix {
+      color: #9a6947;
+      font-weight: bold;
+      font-size: 19px;
+    }
+
+    .contact {
+      background: #f2e7dc;
+      padding: 55px 20px;
+      text-align: center;
+    }
+
+    .contact p {
+      margin-bottom: 15px;
+    }
+
+    .contact form {
+      max-width: 450px;
+      margin: 25px auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .contact input {
+      padding: 14px;
+      border: 1px solid #d6c2ae;
+      border-radius: 8px;
+      font-size: 16px;
+      width: 100%;
+      background: white;
+    }
+
+    .contact button {
+      margin-top: 5px;
+    }
+
+    .whatsapp {
+      display: block;
+      width: fit-content;
+      margin: 25px auto 0;
+      padding: 15px 22px;
+      background: #25D366;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+
+    .whatsapp:hover {
+      background: #1da851;
+    }
+
+    footer {
+      background: #76543d;
+      color: white;
+      text-align: center;
+      padding: 25px 15px;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+      }
+
+      nav a {
+        margin: 0;
+      }
+
+      .hero h1 {
+        font-size: 30px;
+      }
+
+      .hero img {
+        height: 230px;
+      }
+
+      .plats {
+        grid-template-columns: 1fr;
+      }
+
+      .menu {
+        padding: 40px 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">LOKA</div>
+
+    <nav>
+      <a href="#accueil">Accueil</a>
+      <a href="#menu">Menu</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="accueil">
+    <h1>Bienvenue chez LOKA</h1>
+    <p>Une cuisine internationale, un plaisir unique.</p>
+    <a href="#menu" class="btn">Découvrir notre menu</a>
+
+    <img
+      src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1000"
+      alt="Restaurant LOKA">
+  </section>
+
+  <section class="menu" id="menu">
+    <h2>Notre Menu</h2>
+    <p class="menu-intro">
+      Découvrez nos délicieux plats préparés avec amour.
+    </p>
+
+    <div class="plats">
+
+      <div class="plat">
+        <img
+          class="plat-image"
+          src="https://images.unsplash.com/photo-1546793665-c74683f339c1?w=600"
+          alt="Salade César">
+        <h3>Salade César</h3>
+        <p>Une salade fraîche et savoureuse.</p>
+        <p class="prix">75 DH</p>
+      </div>
+
+      <div class="plat">
+        <img
+          class="plat-image"
+          src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=600"
+          alt="Pâtes Carbonara">
+        <h3>Pâtes Carbonara</h3>
+        <p>Des pâtes crémeuses et gourmandes.</p>
+        <p class="prix">95 DH</p>
+      </div>
+
+      <div class="plat">
+        <img
+          class="plat-image"
+          src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=600"
+          alt="Pizza Margherita">
+        <h3>Pizza Margherita</h3>
+        <p>Une pizza italienne classique.</p>
+        <p class="prix">85 DH</p>
+      </div>
+
+      <div class="plat">
+        <img
+          class="plat-image"
+          src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600"
+          alt="Cheesecake">
+        <h3>Cheesecake</h3>
+        <p>Un dessert doux et délicieux.</p>
+        <p class="prix">45 DH</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2>Réservez une table</h2>
+    <p>Nous serons ravis de vous accueillir chez LOKA.</p>
+
+    <form action="mailto:contact@loka.com"
+          method="post"
+          enctype="text/plain">
+
+      <input type="text"
+             name="nom"
+             placeholder="Votre nom"
+             required>
+
+      <input type="email"
+             name="email"
+             placeholder="Votre adresse e-mail"
+             required>
+
+      <input type="date"
+             name="date"
+             required>
+
+      <input type="time"
+             name="heure"
+             required>
+
+      <input type="number"
+             name="personnes"
+             placeholder="Nombre de personnes"
+             min="1"
+             max="20"
+             required>
+
+      <button type="submit" class="btn">
+        Confirmer la réservation
+      </button>
+
+    </form>
+
+    <a class="whatsapp"
+       href="https://wa.me/212630036070?text=Bonjour%20LOKA%2C%20je%20souhaite%20r%C3%A9server%20une%20table."
+       target="_blank">
+      Contacter LOKA sur WhatsApp
+    </a>
+  </section>
+
+  <footer>
+    <p>© 2026 LOKA - Tous droits réservés</p>
+    <p>Merci de votre visite !</p>
+  </footer>
+
+</body>
+</html>
